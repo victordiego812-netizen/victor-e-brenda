@@ -3,6 +3,15 @@ VERSION:2.0
 PRODID:-//Victor e Brenda//Casamento//PT-BR
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
+BEGIN:VTIMEZONE
+TZID:America/Sao_Paulo
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:-0300
+TZOFFSETTO:-0300
+TZNAME:-03
+END:STANDARD
+END:VTIMEZONE
 BEGIN:VEVENT
 UID:casamento-victor-brenda-20270410@victor-brenda
 DTSTAMP:20260803T125600Z
@@ -10,7 +19,7 @@ DTSTART;TZID=America/Sao_Paulo:20270410T163000
 DTEND;TZID=America/Sao_Paulo:20270411T000000
 SUMMARY:Casamento de Victor e Brenda
 DESCRIPTION:Cerimônia e recepção do casamento de Victor e Brenda.
-LOCATION:Bellas Festas\, Estrada da Servidão\, 73\, Ana Maria\, Sorocaba - SP
+LOCATION:Bellas Festas\, Estrada da Servidão\, 73\, Ana Maria\, Sorocaba - SP\, CEP 18052-887
 URL:https://maps.app.goo.gl/bHoMGocJ15kMF9838
 STATUS:CONFIRMED
 END:VEVENT
