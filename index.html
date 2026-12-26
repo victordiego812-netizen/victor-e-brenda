@@ -249,7 +249,7 @@ function giftMarkup(g){const amount=money(g.suggested_value||0),description=Stri
 
 /* Deduplica presentes repetidos vindos do banco (mesmo nome normalizado),
    preferindo: reservado por você > disponível > indisponível. */
-function normalizeGiftName(name){return String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+function normalizeGiftName(name){return String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').replace(/\be\b/g,' ').replace(/\s+/g,' ').trim()}
 function giftPriority(g){return g.reserved_by_me?2:(g.available===false?0:1)}
 function dedupeGifts(list){const seen=new Map();const order=[];for(const g of list){const key=normalizeGiftName(g.name)+'|'+(isPixGift(g)?'pix':'physical');if(!seen.has(key)){seen.set(key,g);order.push(key)}else if(giftPriority(g)>giftPriority(seen.get(key))){seen.set(key,g)}}return order.map(k=>seen.get(k))}
 let giftReferenceMode=false;
