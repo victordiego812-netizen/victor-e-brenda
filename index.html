@@ -173,7 +173,20 @@ footer{padding:34px 20px;color:var(--bn);font-size:.95rem}
 .gift-personal-btn:disabled{opacity:.45;cursor:not-allowed;text-decoration:none}
 @media(max-width:760px){.gift-card-body h3{font-size:1.08rem}.gift-card-price{font-size:1.02rem}.gift-card-body p{font-size:.8rem}}
 @media(max-width:420px){.gift-card-body{padding:11px 10px 12px}.gift-card-body h3{font-size:1rem}.gift-card-price{font-size:.95rem}.gift-card-body p{font-size:.76rem}}
+
+/* Ajuste mobile dos cards (print do Victor, 2026-12-27) */
+.gift-card-price{letter-spacing:0;font-variant-numeric:lining-nums}
+.gift-card-actions .gift-personal-btn{border:0;background:transparent;padding:7px 2px 1px}
+@media(max-width:640px){
+.gift-card-head{flex-direction:column;align-items:flex-start;gap:2px}
+.gift-card-body h3{font-size:1.12rem;line-height:1.22}
+.gift-card-price{font-size:1.05rem}
+.gift-card-body p{font-size:.82rem;margin-bottom:11px}
+.gift-present-btn,.gift-partial-btn{font-size:.6rem;letter-spacing:.07em;padding:10px 6px}
+.gift-card-actions .gift-personal-btn{font-size:.62rem}
+}
 </style>
+
 
 </head>
 <body class="lock">
