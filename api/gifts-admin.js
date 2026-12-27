@@ -61,9 +61,15 @@ module.exports = async (req, res) => {
       const storeName = String(body.store_name || '').trim();
       const storeUrl = String(body.store_url || '').trim();
       const imageUrl = String(body.image_url || '').trim();
+      const suggestedValue = body.suggested_value === undefined || body.suggested_value === null || body.suggested_value === ''
+        ? null
+        : Number(body.suggested_value);
 
       if (name.length < 2 || name.length > 120) {
         return res.status(400).json({ error: 'Informe o nome do presente (até 120 caracteres).' });
+      }
+      if (suggestedValue !== null && (!Number.isFinite(suggestedValue) || suggestedValue < 1 || suggestedValue > 100000)) {
+        return res.status(400).json({ error: 'Informe um valor sugerido entre R$ 1 e R$ 100.000.' });
       }
       if (description.length > 500 || storeName.length > 100) {
         return res.status(400).json({ error: 'Confira a descrição e o nome da loja.' });
@@ -88,6 +94,7 @@ module.exports = async (req, res) => {
         gift_type: 'physical',
         active: true
       };
+      if (suggestedValue !== null) payload.suggested_value = suggestedValue;
       let rows;
       if (id) {
         if (!/^[0-9a-f-]{36}$/i.test(id)) {
