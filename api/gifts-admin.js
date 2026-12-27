@@ -116,6 +116,14 @@ module.exports = async (req, res) => {
       return res.status(200).json({ ok: true, gift: rows[0] });
     }
 
+    if (body.action === 'deactivate') {
+      const id = String(body.id || '');
+      if (!/^[0-9a-f-]{36}$/i.test(id)) return res.status(400).json({ error: 'Presente inválido.' });
+      const rows = await db('gifts?id=eq.' + encodeURIComponent(id) + '&select=id,name', { method: 'PATCH', body: JSON.stringify({ active: false }) });
+      if (!rows || !rows.length) return res.status(404).json({ error: 'Presente não encontrado.' });
+      return res.status(200).json({ ok: true, gift: rows[0] });
+    }
+
     if (body.action === 'reservation') {
       const id = String(body.id || '');
       if (!/^[0-9a-f-]{36}$/i.test(id)) {
