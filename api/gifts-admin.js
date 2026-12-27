@@ -90,8 +90,8 @@ module.exports = async (req, res) => {
         store_name: storeName || null,
         store_url: storeUrl || null,
         image_url: imageUrl || null,
-        category: 'Para nossa casa',
-        gift_type: 'physical',
+        category: body.gift_type === 'pix' ? 'Cotas via Pix' : 'Para nossa casa',
+        gift_type: body.gift_type === 'pix' ? 'pix' : 'physical',
         active: true
       };
       if (suggestedValue !== null) payload.suggested_value = suggestedValue;
